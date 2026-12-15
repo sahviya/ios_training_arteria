@@ -20,7 +20,9 @@ class BankAccount: AccountOperations {
     let accountNumber: Int
     let accountHolder: String
     private(set) var balance: Double
-
+    private(set) var transactions: [Transaction] = []
+    
+    
     init(accountNumber: Int, accountHolder: String, balance: Double) {
         self.accountNumber = accountNumber
         self.accountHolder = accountHolder
@@ -28,10 +30,26 @@ class BankAccount: AccountOperations {
     }
 
     func deposit(_ amount: Double) throws {
+
         guard amount > 0 else {
             throw BankingError.invalidAmount
         }
+
         balance += amount
+
+        addTransaction(type: "Deposit", amount: amount)
+    }
+
+    //transaction --- task3
+    private func addTransaction(type: String, amount: Double) {
+        let transaction = Transaction(
+            id: transactions.count + 1,
+            type: type,
+            amount: amount,
+            date: Date()
+        )
+
+        transactions.append(transaction)
     }
 
     func withdraw(_ amount: Double) throws {
@@ -42,6 +60,7 @@ class BankAccount: AccountOperations {
             throw BankingError.insufficientBalance
         }
         balance -= amount
+        addTransaction(type: "Withdrawal", amount: amount)
     }
 
     func displayDetails() {
@@ -60,6 +79,7 @@ class BankAccount: AccountOperations {
 
 // Addituional challange one.. Add account types: Create SavingsAccount and CurrentAccount types. Consider protocol conformance or class inheritance.
 
+// excercise--1
 class CurrentAccount: BankAccount{
     var overdraftLimit : Double
     
@@ -463,3 +483,35 @@ enum AccountType{
     case savings
     case current
 }
+
+
+//
+////task3 --transactions
+//struct Transaction {
+//    let id: Int
+//    let type: String
+//    let amount: Double
+//    let date: Date
+//}
+//
+////testing task 3 transaction operations
+//let account = SavingsAccount(
+//    accountNumber: 101,
+//    accountHolder: "Sahvi",
+//    balance: 5000,
+//    interstRate: 5.0
+//)
+//
+//do {
+//    try account.deposit(-500)
+//    print("After deposit:", account.balance)
+//
+//    try account.withdraw(1000)
+//    print("After withdrawal:", account.balance)
+//
+//    print("Transaction History:")
+//    print(account.transactions)
+//
+//} catch {
+//    print("Error:", error)
+//}
