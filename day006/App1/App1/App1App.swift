@@ -1,24 +1,28 @@
-//
-//  App1App.swift
-//  App1
-//
-//  Created by Rocky Gorai on 17/12/26.
-//
+
 
 import SwiftUI
 import SwiftData
 
 @main
 struct App1App: App {
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false
+        )
 
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try ModelContainer(
+                for: schema,
+                configurations: [modelConfiguration]
+            )
         } catch {
+            print("ModelContainer Error: \(error)")
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
